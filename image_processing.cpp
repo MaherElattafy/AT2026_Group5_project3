@@ -205,52 +205,46 @@ Image flipVertical(const Image& input) {
     return output;
 }
 
-/**
- * Adjusts image brightness
- * 
- * Steps:
- * 1. Create a new image with the same dimensions as the input
- * 2. For each pixel and each color channel:
- *    - Add the brightness value to the pixel value
- *    - Clamp the result between 0 and 255
- * 3. Return the adjusted image
- */
+// Adjusts image brightness
 Image adjustBrightness(const Image& input, int value) {
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
     Image output(width, height, channels);
-    
-    // TODO: Implement this function
-    // For each pixel and each channel:
-    //   new_value = input(y, x, c) + value
-    //   output(y, x, c) = max(0, min(255, new_value))
-    
+
+    for(int y = 0; y < height; y++)
+    {
+        for(int x = 0; x < width; x++)
+        {
+            for(int c = 0; c < channels; c++)
+            {
+              int new_value = input(y, x, c) + value;
+              output(y, x, c) = max(0, min(255, new_value));
+            }
+        }
+    }  
     return output;
 }
 
-/**
- * Adjusts image contrast
- * 
- * Steps:
- * 1. Create a new image with the same dimensions as the input
- * 2. For each pixel and each color channel:
- *    - Subtract 128 from the pixel value to center around 0
- *    - Multiply by the contrast factor
- *    - Add 128 to center back around 128
- *    - Clamp the result between 0 and 255
- * 3. Return the adjusted image
- */
+// Adjusts image contrast
 Image adjustContrast(const Image& input, float factor) {
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
     Image output(width, height, channels);
-    
-    // TODO: Implement this function
-    // For each pixel and each channel:
-    //   new_value = factor * (input(y, x, c) - 128) + 128
-    //   output(y, x, c) = max(0, min(255, new_value))
+
+    for(int y = 0; y < height; y++)
+    {
+        for(int x = 0; x < width; x++)
+        {
+            for(int c = 0; c < channels; c++)
+            {
+              float new_value = factor * (input(y, x, c) - 128) + 128;
+              int newVal = static_cast<int>(new_value);
+              output(y, x, c) = max(0, min(255, newVal));
+            }
+        }
+    }
     
     return output;
 }
