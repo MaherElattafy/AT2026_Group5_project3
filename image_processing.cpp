@@ -159,37 +159,48 @@ Image convertToGrayscale(const Image& input) {
     return output;
 }
 
-
+/**
+ * Flips image horizontally (left to right)
+ * 
+ * Steps:
+ * 1. Create a new image with the same dimensions as the input
+ * 2. For each pixel in the input image:
+ *    - Copy the pixel from position (y, x) in the input
+ *    - To position (y, width - 1 - x) in the output
+ * 3. Return the flipped image
+ */
 Image flipHorizontal(const Image& input) {
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
     Image output(width, height, channels);
     
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            for (int c = 0; c < channels; c++) {
-                output(y, width - 1 - x, c) = input(y, x, c);
-            }
-        }
-    }
+    // TODO: Implement this function
+    // For each pixel and each channel:
+    //   output(y, width-1-x, c) = input(y, x, c)
     
     return output;
 }
 
+/**
+ * Flips image vertically (top to bottom)
+ * 
+ * Steps:
+ * 1. Create a new image with the same dimensions as the input
+ * 2. For each pixel in the input image:
+ *    - Copy the pixel from position (y, x) in the input
+ *    - To position (height - 1 - y, x) in the output
+ * 3. Return the flipped image
+ */
 Image flipVertical(const Image& input) {
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
     Image output(width, height, channels);
-
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            for (int c = 0; c < channels; c++) {
-                output(height - 1 - y, x, c) = input(y, x, c);
-            }
-        }
-    }
+    
+    // TODO: Implement this function
+    // For each pixel and each channel:
+    //   output(height-1-y, x, c) = input(y, x, c)
     
     return output;
 }
